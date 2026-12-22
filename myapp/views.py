@@ -12,4 +12,13 @@ def all_foods(request):
     json_data=food_serializer.data
     return Response(json_data)
 
+@api_view(["POST"])
+def add_food(request):
+    print(request.data)
+    food_serializer=FoodSerializer(data=request.data)
+    if food_serializer.is_valid():
+        food_serializer.save()
+        return Response("New Food Added")
+    return Response(food_serializer.errors)
+
 
