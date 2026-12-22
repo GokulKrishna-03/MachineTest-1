@@ -18,7 +18,12 @@ def add_food(request):
     food_serializer=FoodSerializer(data=request.data)
     if food_serializer.is_valid():
         food_serializer.save()
-        return Response("New Food Added")
+        return Response("New Food item Added")
     return Response(food_serializer.errors)
 
+@api_view(["DELETE"])
+def delete_food(request,id):
+    data=Food.objects.get(id=id)
+    data.delete()
+    return Response("Food item deleted")
 
