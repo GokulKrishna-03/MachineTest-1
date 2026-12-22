@@ -52,13 +52,25 @@ def all_categories(request):
     return Response(json_data)
 
 @api_view(["POST"])
-def add_category(request,id):
+def add_category(request):
     print(request.data)
     category_serializer=CategorySerializer(data=request.data)
     if category_serializer.is_vaid():
         category_serializer.save()
         return Response("New category added")
     return Response(category_serializer.errors)
+
+@api_view(["PUT"])
+def update_category(request,id):
+    print(request.data)
+    category_obj=Category.objects.get(id=id)
+    category_serializer=CategorySerializer(data=request.data,instance=category_obj,partial=True)
+    if category_serializer.is_vaid():
+        category_serializer.save()
+        return Response("Category Updated")
+    return Response(category_serializer.errors)
+
+
 
 
 
