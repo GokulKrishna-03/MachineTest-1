@@ -43,3 +43,13 @@ def update_food(request,id):
         food_serializer.save()
         return Response("Food item Updated")
     return Response(food_serializer.errors)
+
+@api_view(["GET"])
+def all_categories(request):
+    data=Category.objects.all()
+    category_serializer=CategorySerializer(data,many=True)
+    json_data=category_serializer.data
+    return Response(json_data)
+
+
+
