@@ -70,6 +70,14 @@ def update_category(request,id):
         return Response("Category Updated")
     return Response(category_serializer.errors)
 
+@api_view(["DELETE"])
+def delete_category(request,id):
+    data=Category.objects.get(id=id)
+    data.delete()
+    return Response("Category deleted")
+
+
+
 
 
 

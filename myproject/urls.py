@@ -19,4 +19,14 @@ from django.urls import path
 from myapp import views
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("allfoods/",views.all_foods),
+    path("addfood/",views.add_food),
+    path("deletefood/<int:id>/",views.delete_food),
+    path("singlefood/<int:id>/",views.single_food),
+    path("updatefood/<int:id>/",views.update_food),
+    path("allcategories/",views.all_categories),
+    path("addcategory/",views.add_category),
+    path("updatecategory/<int:id>/",views.update_category),
+    path("deletecategory/<int:id>/",views.delete_category),
+    path("foodsbycategory/<int:id>/",views.foods_by_category)
 ]
