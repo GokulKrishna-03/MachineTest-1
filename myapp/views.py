@@ -77,7 +77,10 @@ def delete_category(request,id):
     return Response("Category deleted")
 
 
-
+@api_view(["GET"])
+def foods_by_category(request,category_id):
+    category_obj=Category.objects.filter(category=category_id)
+    category_serializer=CategorySerializer(data=)
 
 
 
